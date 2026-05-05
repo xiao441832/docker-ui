@@ -58,7 +58,6 @@ function containerLink(details, req) {
     };
 }
 
-// The actual page
 export const Portal = (req, res) => {
     let name = req.session.user;
     let role = req.session.role;
@@ -114,18 +113,14 @@ async function containerInfo (containerName) {
             }
             ports_list.push(ports);
         }
-    } catch {
-        // no exposed ports
-    }
+    } catch {}
 
     let external = 0;
     let internal = 0;
     try {
         external = ports_list[0].external;
         internal = ports_list[0].internal;
-    }   catch {
-        // no exposed ports
-    }
+    }   catch {}
     
 
     let details = {
@@ -165,7 +160,6 @@ async function createCard (details, req) {
             trigger = 'data-hx-trigger="load"';
             break;
     }
-    // if (name.startsWith('dweebui')) { disable = 'disabled=""'; }
     let card  = readFileSync('./views/partials/containerSimple.html', 'utf8');
     card = card.replace(/AppName/g, details.name);
     card = card.replace(/AppShortName/g, shortname);
@@ -210,12 +204,10 @@ export async function addCard (name, state) {
 
 
 
-// HTMX server-side events
 export const SSE = async (req, res) => {
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', 'Connection': 'keep-alive' });
 
     let eventCheck = setInterval(async () => {
-        // builds array of containers and their states
         containersArray = [];
         await docker.listContainers({ all: true }).then(containers => {
             containers.forEach(container => {
@@ -284,13 +276,11 @@ export const updateCards = async (req, res) => {
 
 export const Containers = async (req, res) => {
     CardList();
-    // res.send(cardList);
 }
 
 export const Card = async (req, res) => {
     let name = req.header('hx-trigger-name');
     console.log(`${name} requesting updated card`);
-    // return nothing if in hidden or not found in containersArray
     if (hidden.includes(name) || !containersArray.find(c => c.container === name)) {
         res.send('');
         return;
@@ -339,7 +329,6 @@ export const Action = async (req, res) => {
     let name = req.header('hx-trigger-name');
     let state = req.header('hx-trigger');
     let action = req.params.action;
-    // Start
     if ((action == 'start') && (state == 'stopped')) {
         var containerName = docker.getContainer(name);
         containerName.start();
@@ -348,12 +337,10 @@ export const Action = async (req, res) => {
         var containerName = docker.getContainer(name);
         containerName.unpause();
         res.send(status('starting'));
-    // Stop
     } else if ((action == 'stop') && (state != 'stopped')) {
         var containerName = docker.getContainer(name);
         containerName.stop();
         res.send(status('stopping'));
-    // Pause
     } else if ((action == 'pause') && (state == 'paused')) {
         var containerName = docker.getContainer(name);
         containerName.unpause();
@@ -362,12 +349,10 @@ export const Action = async (req, res) => {
         var containerName = docker.getContainer(name);
         containerName.pause();
         res.send(status('pausing'));
-    // Restart
     } else if (action == 'restart') {
         var containerName = docker.getContainer(name);
         containerName.restart();
         res.send(status('restarting'));
-    // Hide
     } else if (action == 'hide') {
         let exists = await Container.findOne({ where: {name: name}});
         if (!exists) {
@@ -378,7 +363,6 @@ export const Action = async (req, res) => {
         hidden = await Container.findAll({ where: {visibility:false}});
         hidden = hidden.map((container) => container.name);
         res.send("ok");
-    // Reset View
     } else if (action == 'reset') {
         await Container.update({ visibility: true }, { where: {} });
         hidden = await Container.findAll({ where: {visibility:false}});
@@ -433,7 +417,6 @@ export const Modals = async (req, res) => {
     if (id == 'uninstall') {
         let modal = readFileSync('./views/modals/uninstall.html', 'utf8');
         modal = modal.replace(/AppName/g, name);
-        // let containerPermissions = await Permission.findAll({ where: {containerName: name}});
         res.send(modal);
         return;
     }

@@ -73,7 +73,8 @@ export const Apps = async (req, res) => {
       appCard = appCard.replace(/AppName/g, service_name);
       appCard = appCard.replace(/AppShortName/g, service_name);
       appCard = appCard.replace(/AppDesc/g, '编排文件');
-      appCard = appCard.replace(/AppLogo/g, `https://raw.githubusercontent.com/lllllllillllllillll/DweebUI-Icons/main/${service_name}.png`);
+      // 应用图标地址（使用本地默认图标）
+      appCard = appCard.replace(/AppLogo/g, `/img/logo.png`);
       appCard = appCard.replace(/AppCategories/g, '<span class="badge bg-blue-lt">编排</span> ');
       appCard = appCard.replace(/AppType/g, 'compose');
       apps_list += appCard;
@@ -99,11 +100,10 @@ export const Apps = async (req, res) => {
           let image = templates[i].image;
           let logo = templates[i].logo;
           let categories = '';
-          // set data.catagories to 'other' if data.catagories is empty or undefined
+          // 分类为空时默认归为"其他"
           if (templates[i].categories == null || templates[i].categories == undefined || templates[i].categories == '') {
               templates[i].categories = ['Other'];
           }
-          // loop through the categories and add the badge to the card
           for (let j = 0; j < templates[i].categories.length; j++) {
             categories += CatagoryColor(templates[i].categories[j]);
           }
@@ -217,11 +217,10 @@ export const appSearch = async (req, res) => {
     let note = results[i].note ? results[i].note.replaceAll(". ", ".\n") : "暂无备注";
     let image = results[i].image;
     let logo = results[i].logo;let categories = '';
-    // set data.catagories to 'other' if data.catagories is empty or undefined
+    // 分类为空时默认归为"其他"
     if (results[i].categories == null || results[i].categories == undefined || results[i].categories == '') {
       results[i].categories = ['Other'];
     }
-    // loop through the categories and add the badge to the card
     for (let j = 0; j < results[i].categories.length; j++) {
       categories += CatagoryColor(results[i].categories[j]);
     }
@@ -270,7 +269,7 @@ function CatagoryColor(category) {
     case 'MediaHome':
       return '<span class="badge bg-teal-lt">影音 / 家庭服务器</span> ';
     default:
-      return ''; // default to other if the category is not recognized
+      return '';
   }
 }
 
@@ -334,7 +333,7 @@ export const InstallModal = async (req, res) => {
 
     for (let i = 0; i < 12; i++) {
       
-      // Get port details
+      // 解析端口配置
       try {
         let ports = result.ports[i];
         let port_check = ports ? "checked" : "";
@@ -342,7 +341,7 @@ export const InstallModal = async (req, res) => {
         let port_internal = ports.split(":")[1] ? ports.split(":")[1].split("/")[0] : ports.split("/")[0];
         let port_protocol = ports.split("/")[1] ? ports.split("/")[1] : "";
 
-        // remove /tcp or /udp from port_external if it exists
+        // 去掉端口号中的 /tcp /udp 后缀
         if (port_external.includes("/")) {
           port_external = port_external.split("/")[0];
         }
@@ -362,7 +361,7 @@ export const InstallModal = async (req, res) => {
           });
       }
 
-      // Get volume details
+      // 解析卷挂载配置
       try {
         let volumes = result.volumes[i];
         let volume_check = volumes ? "checked" : "";
@@ -389,7 +388,7 @@ export const InstallModal = async (req, res) => {
         });
       }
 
-      // Get environment details
+      // 解析环境变量配置
       try {
         let env = result.env[i];
         let env_check = "";
@@ -417,7 +416,7 @@ export const InstallModal = async (req, res) => {
         });
       }
 
-      // Get label details
+      // 解析标签配置
       try {
         let label = result.labels[i];
         let label_check = "";
@@ -570,7 +569,7 @@ export const Upload = (req, res) => {
         mkdirSync(`templates/compose/${service_name}`);
         renameSync(`templates/tmp/${files[i]}`, `templates/compose/${service_name}/compose.yaml`);
       } else {
-        // unsupported file type
+        // 不支持的文件类型，直接删除
         unlinkSync(`templates/tmp/${files[i]}`);
       }
     }   

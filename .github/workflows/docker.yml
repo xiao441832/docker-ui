@@ -30,7 +30,7 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: |
-            ghcr.io/lllllllillllllillll/DweebUI
+            ghcr.io/xiao1382/docker-ui
           tags: |
             type=ref,event=branch
             type=ref,event=pr

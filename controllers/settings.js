@@ -1,4 +1,3 @@
-
 export const Settings = (req, res) => {
 
     res.render("settings", {

@@ -2,7 +2,6 @@ import express from "express";
 import { Permission } from '../database/models.js';
 export const router = express.Router();
 
-// Controllers
 import { Login, submitLogin, Logout } from "../controllers/login.js";
 import { Register, submitRegister } from "../controllers/register.js";
 import { Dashboard, DashboardAction, Stats, Chart, SSE, UpdatePermissions } from "../controllers/dashboard.js";
@@ -20,17 +19,19 @@ import { Syslogs } from "../controllers/syslogs.js";
 import { Install } from "../utils/install.js"
 import { Uninstall } from "../utils/uninstall.js"
 
-// Permission Middleware
+// 管理员权限
 const adminOnly = async (req, res, next) => {
-    if (req.session.role == 'admin') { next(); } 
+    if (req.session.role == 'admin') { next(); }
     else { res.redirect('/dashboard'); }
 }
 
+// 登录检查
 const sessionCheck = async (req, res, next) => {
     if (req.session.user) { next(); }
     else { res.redirect('/login'); }
 }
 
+// 容器操作权限检查
 const permissionCheck = async (req, res, next) => {
     if (req.session.role == 'admin') { next(); return; }
     let user = req.session.user;
@@ -40,14 +41,14 @@ const permissionCheck = async (req, res, next) => {
     const userPaths = ['card', 'updates', 'hide', 'reset', 'alert', 'alerts'];
     if (userAction.includes(action)) {
         let permission = await Permission.findOne({ where: { containerName: trigger, user: user }, attributes: [`${action}`] });
-        if (permission) { 
+        if (permission) {
             if (permission[action] == true) {
-                console.log(`User ${user} has permission to ${action} ${trigger}`);
+                console.log(`用户 ${user} 有权限 ${action} ${trigger}`);
                 next();
                 return;
             }
             else {
-                console.log(`User ${user} does not have permission to ${action} ${trigger}`);
+                console.log(`用户 ${user} 无权限 ${action} ${trigger}`);
             }
         }
     } else if (userPaths.includes(action)) {
@@ -56,16 +57,14 @@ const permissionCheck = async (req, res, next) => {
     }
 }
 
-// Utils
 router.post("/install", adminOnly, Install);
 router.post("/uninstall", adminOnly, Uninstall);
 
-// Routes
 router.get("/login", Login);
 router.post("/login", submitLogin);
 router.get("/logout", Logout);
 router.get("/register", Register);
-router.post("/register", submitRegister);  
+router.post("/register", submitRegister);
 
 router.get("/", sessionCheck, Dashboard);
 router.get("/dashboard", sessionCheck, Dashboard);
@@ -88,7 +87,6 @@ router.post("/removeNetwork", adminOnly, removeNetwork);
 router.get("/apps/:page?/:template?", adminOnly, Apps);
 router.post("/apps", adminOnly, appSearch);
 router.get("/remove_template/:template", adminOnly, removeTemplate);
-
 router.get("/install_modal", adminOnly, InstallModal)
 router.get("/import_modal", adminOnly, ImportModal)
 router.get("/learn_more", adminOnly, LearnMore)
@@ -100,7 +98,6 @@ router.get("/terminal", adminOnly, Terminal);
 
 router.get("/variables", adminOnly, Variables);
 router.get("/settings", adminOnly, Settings);
-
 
 router.get("/account", sessionCheck, Account);
 router.get("/supporters", sessionCheck, Supporters);

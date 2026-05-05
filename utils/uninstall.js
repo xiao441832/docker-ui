@@ -1,7 +1,6 @@
 import { docker } from "../server.js";
 import { Syslog } from "../database/models.js";
 
-
 export const Uninstall = async (req, res) => {
 
     let { confirm, service_name } = req.body;

@@ -65,7 +65,6 @@ function containerLink(details, req) {
     };
 }
 
-// The page
 export const Dashboard = (req, res) => {
 
     let name = req.session.user;
@@ -80,7 +79,6 @@ export const Dashboard = (req, res) => {
     });
 }
 
-// The page actions
 export const DashboardAction = async (req, res) => {
     let name = req.header('hx-trigger-name');
     let value = req.header('hx-trigger');
@@ -154,7 +152,6 @@ export const DashboardAction = async (req, res) => {
                 modal = modal.replaceAll(`Label${i}Value`, Object.values(details.labels)[i] || '');
             }
 
-            // console.log(details.env);
             for (let i = 0; i <= 19; i++) {
                 modal = modal.replaceAll(`Env${i}Key`, details.env[i]?.split('=')[0] || '');
                 modal = modal.replaceAll(`Env${i}Value`, details.env[i]?.split('=')[1] || '');
@@ -219,7 +216,7 @@ export const DashboardAction = async (req, res) => {
                 </span>`);
     }
 
-    // Container actions
+    // 容器操作：启动、停止、暂停、重启
     if ((action == 'start') && (value == 'stopped')) {
         docker.getContainer(name).start();
         res.send(status('starting'));
@@ -242,13 +239,11 @@ export const DashboardAction = async (req, res) => {
 }
 
 async function containerInfo (containerName) {
-    // get the container info
     let container = docker.getContainer(containerName);
     let info = await container.inspect();
     let image = info.Config.Image;
-    // grab the service name from the end of the image name
+    // 从镜像名末尾截取服务名，去掉 tag
     let service = image.split('/').pop();
-    // remove the tag from the service name if it exists
     try { service = service.split(':')[0]; } catch {}
     let ports_list = [];
     let external = 0;
@@ -269,14 +264,6 @@ async function containerInfo (containerName) {
         external = ports_list[0].external;
         internal = ports_list[0].internal;
     } catch {}
-
-    // console.log(ports_list);
-    // console.log(info.HostConfig.PortBindings);
-
-    // console.log(info.HostConfig.Binds);
-
-    // console.log(info.Config.Env);
-    // console.log(info.Config.Labels);
 
     let details = {
         name: containerName,
@@ -319,8 +306,6 @@ async function createCard (details, req) {
             trigger = 'data-hx-trigger="load"';
             break;
     }
-    // if (name.startsWith('dweebui')) { disable = 'disabled=""'; }
-
     card = card.replace(/AppName/g, details.name);
     card = card.replace(/AppShortName/g, shortname);
     card = card.replace(/AppIcon/g, details.service);
@@ -341,25 +326,20 @@ async function createCard (details, req) {
 
 async function userCards (session) {
     session.container_list = [];
-    // check what containers the user wants hidden
+    // 查询用户隐藏的容器
     let hidden = await Permission.findAll({ where: {user: session.user, hide: true}}, { attributes: ['containerName'] });
     hidden = hidden.map((container) => container.containerName);
-    // check what containers the user has permission to view
+    // 查询用户有权限查看的容器
     let visable = await Permission.findAll({ where: { user: session.user, [Op.or]: [{ uninstall: true }, { edit: true }, { upgrade: true }, { start: true }, { stop: true }, { pause: true }, { restart: true }, { logs: true }, { view: true }] } });
     visable = visable.map((container) => container.containerName);
-    // get all containers
+    // 获取所有容器，按权限过滤
     let containers = await docker.listContainers({ all: true });
-    // loop through containers
     for (let i = 0; i < containers.length; i++) {
         let container_name = containers[i].Names[0].replace('/', '');
-        // skip hidden containers
         if (hidden.includes(container_name)) { continue; }
-        // admin can see all containers that they don't have hidden
         if (session.role == 'admin') { session.container_list.push({ container: container_name, state: containers[i].State }); }
-        // user can see any containers that they have any permissions for
         else if (visable.includes(container_name)){ session.container_list.push({ container: container_name, state: containers[i].State }); }
     }
-    // create a sent list if it doesn't exist
     if (!session.sent_list) { session.sent_list = []; }
     if (!session.update_list) { session.update_list = []; }
     if (!session.new_cards) { session.new_cards = []; }
@@ -370,14 +350,14 @@ async function updateDashboard (session) {
     let sent_list = session.sent_list;
     session.new_cards = [];
     session.update_list = [];
-    // loop through the containers list
+    // 对比当前容器列表和已发送列表，找出新增和状态变化的容器
     container_list.forEach(info => {
         let { container, state } = info;
         let sent = sent_list.find(c => c.container === container);
         if (!sent) { session.new_cards.push(container);}
         else if (sent.state !== state) { session.update_list.push(container); }
     });
-    // loop through the sent list to see if any containers have been removed
+    // 检查已发送列表中是否有容器被移除
     sent_list.forEach(info => {
         let { container } = info;
         let exists = container_list.find(c => c.container === container);
@@ -385,14 +365,11 @@ async function updateDashboard (session) {
     });
 }
 
-// HTMX server-side events
 export const SSE = async (req, res) => {
-    // set the headers for server-sent events
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', 'Connection': 'keep-alive' });
-    // check for container changes every 500ms
     let eventCheck = setInterval(async () => {
         await userCards(req.session);
-        // check if the cards displayed are the same as what's in the session
+        // 容器列表没变化就跳过
         if ((JSON.stringify(req.session.container_list) === JSON.stringify(req.session.sent_list))) { return; }
         await updateDashboard(req.session); 
 
@@ -414,7 +391,6 @@ export const SSE = async (req, res) => {
     });
 };
 
-// Server metrics (CPU, RAM, TX, RX, DISK)
 export const Stats = async (req, res) => {
     let name = req.header('hx-trigger-name');
     let color = req.header('hx-trigger');
@@ -447,7 +423,6 @@ export const Stats = async (req, res) => {
     res.send(info);
 }
 
-// Imported by utils/install.js
 export async function addAlert (session, type, message) {
     session.alert = buildAlert(type, message);
 }
@@ -483,7 +458,6 @@ export const UpdatePermissions = async (req, res) => {
     }
 }
 
-// Container charts
 export const Chart = async (req, res) => {
     let name = req.header('hx-trigger-name');
     if (!stats[name]) { stats[name] = { cpuArray: Array(15).fill(0), ramArray: Array(15).fill(0) }; }

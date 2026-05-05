@@ -1,11 +1,9 @@
 import { docker } from '../server.js';
 
-
 export const Networks = async function(req, res) {
 
 
     let container_networks = [];
-    // List all containers
     let containers = await docker.listContainers({ all: true });
     for (let i = 0; i < containers.length; i++) {
         let network_name = containers[i].HostConfig.NetworkMode;
@@ -31,9 +29,6 @@ export const Networks = async function(req, res) {
 
     for (let i = 0; i < networks.length; i++) {
 
-        // let date = new Date(images[i].Created * 1000);
-        // let created = date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-        
         let status = '';
         if (container_networks.includes(networks[i].Id)) {
             status = `使用中`;

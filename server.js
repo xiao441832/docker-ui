@@ -7,23 +7,23 @@ import { createServer } from 'http';
 import { router } from './router/index.js';
 import { sequelize } from './database/models.js';
 import { attachTerminalServer } from './utils/terminal.js';
+
 export const docker = new Docker();
 
-// Session middleware
+// 会话配置，内存存储，24 小时清理一次过期会话
 const MemoryStore = memorystore(session);
 const sessionMiddleware = session({
-    store: new MemoryStore({ checkPeriod: 86400000 }), // Prune expired entries every 24h
-    secret: "keyboard cat", 
-    resave: false, 
-    saveUninitialized: false, 
+    store: new MemoryStore({ checkPeriod: 86400000 }),
+    secret: process.env.SECRET || "keyboard cat",
+    resave: false,
+    saveUninitialized: false,
     cookie:{
-        secure: false, 
+        secure: false,
         httpOnly: false,
-        maxAge: 3600000 * 8 // Session max age in milliseconds. 3600000 = 1 hour.
+        maxAge: 3600000 * 8 // 8 小时
     }
 });
 
-// Express middleware
 const app = express();
 const PORT = process.env.PORT || 8000;
 app.set('view engine', 'html');
@@ -40,16 +40,15 @@ app.use([
 const server = createServer(app);
 attachTerminalServer(server, sessionMiddleware);
 
-// Initialize server
 server.listen(PORT, async () => {
-    async function init() {// I made sure the console.logs and emojis lined up
+    async function init() {
         try { await sequelize.authenticate().then(
-            () => { console.log('DB Connection: ✔️') }); }
-            catch { console.log('DB Connection: ❌'); }
+            () => { console.log('数据库连接: ✔️') }); }
+            catch { console.log('数据库连接: ❌'); }
         try { await sequelize.sync().then(
-            () => { console.log('Synced Models: ✔️') }); }
-            catch { console.log('Synced Models: ❌'); } }
-        await init().then(() => { 
-            console.log(`Listening on http://localhost:${PORT}`);
+            () => { console.log('模型同步: ✔️') }); }
+            catch { console.log('模型同步: ❌'); } }
+        await init().then(() => {
+            console.log(`服务已启动: http://localhost:${PORT}`);
     });
 });

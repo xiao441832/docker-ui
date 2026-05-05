@@ -45,7 +45,6 @@ async function runComposeInstall(compose, sessionId, name, user, ip) {
     }
 }
 
-// This entire page hurts to look at. 
 export const Install = async (req, res) => {
 
         let data = req.body;
@@ -100,12 +99,12 @@ export const Install = async (req, res) => {
                     compose_file += `\n    container_name: ${name}`;
                     compose_file += `\n    image: ${image}`;
 
-                // Command
+                // 自定义启动命令
                 if (command_check == 'on') {
                     compose_file += `\n    command: ${command}`
                 }
 
-                // Network mode
+                // 网络模式
                 if (net_mode == 'host') {
                     compose_file += `\n    network_mode: 'host'`
                 }
@@ -113,12 +112,12 @@ export const Install = async (req, res) => {
                     compose_file += `\n    network_mode: '${net_mode}'`
                 }
                 
-                // Restart policy
+                // 重启策略
                 if (restart_policy != '') {
                     compose_file += `\n    restart: ${restart_policy}`
                 }
 
-                // Ports
+                // 端口映射
                 for (let i = 0; i < ports.length; i++) {
                     if ((ports[i] == 'on') && (net_mode != 'host')) {
                         compose_file += `\n    ports:`
@@ -132,7 +131,7 @@ export const Install = async (req, res) => {
                 }
 
 
-                // Volumes
+                // 卷挂载
                 let volumes = [volume0, volume1, volume2, volume3, volume4, volume5]
 
                 for (let i = 0; i < volumes.length; i++) {
@@ -144,12 +143,12 @@ export const Install = async (req, res) => {
 
                 for (let i = 0; i < volumes.length; i++) {
 
-                    // if volume is on and neither bind or container is empty, it's a bind mount (ex /mnt/user/appdata/config:/config  )
+                    // 宿主机路径不为空时用绑定挂载
                     if ((data[`volume${i}`] == 'on') && (data[`volume_${i}_bind`] != '') && (data[`volume_${i}_container`] != '')) {
                         compose_file += `\n      - ${data[`volume_${i}_bind`]}:${data[`volume_${i}_container`]}:${data[`volume_${i}_readwrite`]}`
                     }
 
-                    // if bind is empty create a docker volume (ex container_name_config:/config) convert any '/' in container name to '_'
+                    // 宿主机路径为空时创建 Docker 卷
                     else if ((data[`volume${i}`] == 'on') && (data[`volume_${i}_bind`] == '') && (data[`volume_${i}_container`] != '')) {
                         let volume_name = data[`volume_${i}_container`].replace(/\//g, '_');
                         compose_file += `\n      - ${name}_${volume_name}:${data[`volume_${i}_container`]}:${data[`volume_${i}_readwrite`]}`
@@ -158,7 +157,7 @@ export const Install = async (req, res) => {
                     
                 }
 
-                // Environment variables
+                // 环境变量
                 let env_vars = [env0, env1, env2, env3, env4, env5, env6, env7, env8, env9, env10, env11]
 
                 for (let i = 0; i < env_vars.length; i++) {
@@ -173,7 +172,7 @@ export const Install = async (req, res) => {
                     }
                 }
 
-                // Labels
+                // 标签
                 let labels = [label0, label1, label2, label3, label4, label5, label6, label7, label8, label9, label10, label11]
 
                 for (let i = 0; i < labels.length; i++) {
@@ -189,12 +188,12 @@ export const Install = async (req, res) => {
                     }
                 }
 
-                // Privileged mode 
+                // 特权模式
                 if (data.privileged == 'on') {
                     compose_file += `\n    privileged: true`
                 }
 
-                // Hardware acceleration
+                // GPU 硬件加速（检测到 DRINODE 变量时自动添加 NVIDIA 配置）
                 for (let i = 0; i < env_vars.length; i++) {
                     if ((env_vars[i] == 'on') && (data[`env_${i}_name`] == 'DRINODE')) {
                         compose_file += `\n    deploy:`
@@ -209,12 +208,12 @@ export const Install = async (req, res) => {
                 }
 
         
-                // add any docker volumes to the docker-compose file
+                // 把 Docker 卷声明追加到 compose 文件末尾
                 if ( docker_volumes.length > 0 ) {
                     compose_file += `\n`
                     compose_file += `\nvolumes:`
 
-                    // check docker_volumes for duplicates and remove them completely
+                    // 去重
                     docker_volumes = docker_volumes.filter((item, index) => docker_volumes.indexOf(item) === index)
 
                     for (let i = 0; i < docker_volumes.length; i++) {

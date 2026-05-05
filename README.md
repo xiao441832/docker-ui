@@ -74,7 +74,7 @@ git clone https://gitee.com/xiao1382/docker-ui.git
 cd docker-ui
 ```
 
-项目默认使用 Docker Hub 镜像 `xiao1382/docker-ui:latest`，不需要在服务器本地构建源码。
+项目默认使用 Docker Hub 镜像，不需要在服务器本地构建源码。
 
 ### 2. 修改注册密钥和终端密钥路径
 
@@ -86,7 +86,7 @@ environment:
   SECRET: 请改成你的注册密钥
 ```
 
-`SECRET` 是注册账号时需要填写的密钥。默认值是 `MrWiskers`，生产环境建议改成自己的复杂字符串。
+`SECRET` 是注册账号时需要填写的密钥。默认值是 `MrWiskers`，部署时务必改成自己的复杂字符串。
 
 如果需要使用 Web 终端，请确认宿主机可以通过 SSH 密钥登录 `root` 用户，并在项目目录创建 `.env`：
 

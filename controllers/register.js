@@ -59,7 +59,6 @@ export const submitRegister = async function(req,res){
                     lastLogin: newLogin,
                 });
 
-                // make sure the user was created and get the UUID.
                 let newUser = await User.findOne({ where: {email:email}});
                 let match = await bcrypt.compare(password,newUser.password);
 
@@ -90,13 +89,11 @@ export const submitRegister = async function(req,res){
             }
 
         } else {
-                // return an error.
                 res.render("register",{
                     "error":"该邮箱已被注册。",
                 });
             }
     } else {
-        // Redirect to the signup page.
         res.render("register",{
             "error":"请填写所有字段。",
         });

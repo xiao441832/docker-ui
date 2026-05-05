@@ -4,7 +4,6 @@ export const Volumes = async function(req, res) {
     let container_volumes = [];
     let volume_list = '';
 
-    // Table header
     volume_list = `<thead>
                         <tr>
                             <th class="w-1"><input class="form-check-input m-0 align-middle" name="select" type="checkbox" aria-label="全选" onclick="selectAll()"></th>
@@ -19,10 +18,9 @@ export const Volumes = async function(req, res) {
                     </thead>
                     <tbody class="table-tbody">`
 
-    // List all containers
     let containers = await docker.listContainers({ all: true });
 
-    // Get the first 6 volumes from each container
+    // 取每个容器挂载的前 6 个卷
     for (let i = 0; i < containers.length; i++) {
         try { container_volumes.push({type: containers[i].Mounts[0].Type, source: containers[i].Mounts[0].Source}); } catch { } 
         try { container_volumes.push({type: containers[i].Mounts[1].Type, source: containers[i].Mounts[1].Source}); } catch { }
@@ -32,18 +30,15 @@ export const Volumes = async function(req, res) {
         try { container_volumes.push({type: containers[i].Mounts[5].Type, source: containers[i].Mounts[5].Source}); } catch { }
     }
     
-    // List ALL volumes
     let list = await docker.listVolumes({ all: true });
     let volumes = list.Volumes;
 
-    // Create a table row for each volume
     for (let i = 0; i < volumes.length; i++) {
         let volume = volumes[i];
         let name = "" + volume.Name;
         let mount = "" + volume.Mountpoint;
         let type = "绑定";
 
-        // Check if the volume is being used by any of the containers
         let status = '';
         if (container_volumes.some(volume => volume.source === mount)) { status = "使用中"; }
         if (container_volumes.some(volume => volume.source === mount && volume.type === 'volume')) { type = "卷"; }
@@ -111,9 +106,3 @@ export const removeVolume = async function(req, res) {
     res.redirect("/volumes");
 }
 
-
-// docker.df(volume.Name).then((data) => {
-//     for (let key in data) {
-//         console.log(data[key]);
-//     }
-// });

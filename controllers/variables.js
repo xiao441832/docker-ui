@@ -1,4 +1,3 @@
-
 export const Variables = (req, res) => {
 
     res.render("variables", {
