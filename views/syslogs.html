@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+    <title>运维管理平台 - 系统日志</title>
+    <link href="/css/tabler.min.css" rel="stylesheet"/>
+    <link href="/css/demo.min.css" rel="stylesheet"/>
+    <link href="/css/ops-theme.css" rel="stylesheet"/>
+    <style>
+			@import url('/fonts/inter.css');
+			:root {
+			  --tblr-font-sans-serif: 'Inter Var', -apple-system, BlinkMacSystemFont, San Francisco, Segoe UI, Roboto, Helvetica Neue, sans-serif;
+			}
+			body {
+			  font-feature-settings: "cv03", "cv04", "cv11";
+			}
+		  </style>
+  </head>
+  <body >
+    <div class="page">
+
+
+      <%- include('partials/navbar.html') %>
+
+      <div class="page-wrapper">
+
+        <div class="page-header d-print-none">
+          <div class="container-xl">
+            <div class="row g-2 align-items-center">
+              <div class="col">
+                <h2 class="page-title">
+                  系统日志
+                </h2>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="page-body">
+          <div class="container-xl">
+            
+            <div class="card">
+              <div class="card-body">
+                <div id="table-default" class="table-responsive">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th><button class="table-sort" data-sort="sort-id">ID</button></th>
+                        <th><button class="table-sort" data-sort="sort-user">用户</button></th>
+                        <th><button class="table-sort" data-sort="sort-email">邮箱</button></th>
+                        <th><button class="table-sort" data-sort="sort-event">事件</button></th>
+                        <th><button class="table-sort" data-sort="sort-message">消息</button></th>
+                        <th><button class="table-sort" data-sort="sort-ip">ip</button></th>
+                        <th><button class="table-sort" data-sort="sort-datetime">时间</button></th>
+                      </tr>
+                    </thead>
+                    <tbody class="table-tbody">
+                      
+                      <%- logs %>
+
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <%- include('partials/footer.html') %>
+      </div>
+    </div>
+    <!-- Libs JS -->
+    <script src="/libs/list.js/dist/list.min.js" defer></script>
+    <!-- Tabler Core -->
+    <script src="/js/tabler.min.js" defer></script>
+    <script src="/js/demo.min.js" defer></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+      const list = new List('table-default', {
+      	sortClass: 'table-sort',
+      	listClass: 'table-tbody',
+      	valueNames: [ 'sort-id', 'sort-email', 'sort-user', 'sort-event',
+      		{ attr: 'data-date', name: 'sort-message' },
+      		{ attr: 'data-progress', name: 'sort-datetime' },
+      		'sort-ip'
+      	]
+      });
+      })
+    </script>
+    
+  </body>
+</html>

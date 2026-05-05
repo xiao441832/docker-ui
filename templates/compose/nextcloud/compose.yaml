@@ -1,0 +1,31 @@
+version: '3.8'
+services:
+  nextcloud:
+    image: nextcloud:latest
+    container_name: nextcloud
+    restart: unless-stopped
+    ports:
+      - "8091:80"
+    environment:
+      MYSQL_HOST: nextcloud-db
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: ChangeMe123!
+      TZ: Asia/Shanghai
+    volumes:
+      - /home/docker/nextcloud/html:/var/www/html
+    depends_on:
+      - nextcloud-db
+  nextcloud-db:
+    image: mariadb:11
+    container_name: nextcloud-db
+    restart: unless-stopped
+    command: --transaction-isolation=READ-COMMITTED --binlog-format=ROW
+    environment:
+      MARIADB_DATABASE: nextcloud
+      MARIADB_USER: nextcloud
+      MARIADB_PASSWORD: ChangeMe123!
+      MARIADB_ROOT_PASSWORD: ChangeMeRoot123!
+      TZ: Asia/Shanghai
+    volumes:
+      - /home/docker/nextcloud/db:/var/lib/mysql

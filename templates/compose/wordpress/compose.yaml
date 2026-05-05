@@ -1,0 +1,30 @@
+version: '3.8'
+services:
+  wordpress:
+    image: wordpress:latest
+    container_name: wordpress
+    restart: unless-stopped
+    ports:
+      - "8088:80"
+    environment:
+      WORDPRESS_DB_HOST: wordpress-db:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ChangeMe123!
+      WORDPRESS_DB_NAME: wordpress
+      TZ: Asia/Shanghai
+    volumes:
+      - /home/docker/wordpress/html:/var/www/html
+    depends_on:
+      - wordpress-db
+  wordpress-db:
+    image: mariadb:11
+    container_name: wordpress-db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: ChangeMe123!
+      MARIADB_ROOT_PASSWORD: ChangeMeRoot123!
+      TZ: Asia/Shanghai
+    volumes:
+      - /home/docker/wordpress/db:/var/lib/mysql

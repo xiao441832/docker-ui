@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+    <title>运维管理平台 - 终端</title>
+    <link href="/css/tabler.min.css" rel="stylesheet"/>
+    <link href="/vendor/@xterm/xterm/css/xterm.css" rel="stylesheet"/>
+    <link href="/css/ops-theme.css" rel="stylesheet"/>
+    <link href="/css/terminal.css" rel="stylesheet"/>
+    <style>
+      @import url('/fonts/inter.css');
+      :root {
+        --tblr-font-sans-serif: 'Inter Var', -apple-system, BlinkMacSystemFont, San Francisco, Segoe UI, Roboto, Helvetica Neue, sans-serif;
+      }
+      body {
+        font-feature-settings: "cv03", "cv04", "cv11";
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <%- include('partials/navbar.html') %>
+
+      <div class="page-wrapper">
+        <div class="page-header d-print-none">
+          <div class="container-xl">
+            <div class="row g-2 align-items-center">
+              <div class="col">
+                <h2 class="page-title">终端</h2>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-body">
+          <div class="container-xl">
+            <div class="terminal-shell">
+              <div class="terminal-toolbar">
+                <div class="terminal-target">
+                  <span class="terminal-target-label">SSH</span>
+                  <span>本机 root 用户</span>
+                </div>
+                <div class="terminal-field terminal-field-wide">
+                  <label>连接方式</label>
+                  <div class="terminal-readonly">通过已配置 SSH 私钥自动连接宿主机</div>
+                </div>
+                <div class="terminal-actions">
+                  <button id="terminal-reconnect-button" class="btn btn-primary" type="button">重新连接</button>
+                  <button id="terminal-disconnect-button" class="btn" type="button" disabled>断开</button>
+                </div>
+              </div>
+
+              <div id="terminal-status" class="terminal-status">正在自动连接</div>
+              <div id="terminal" class="terminal-panel"></div>
+            </div>
+          </div>
+        </div>
+
+        <%- include('partials/footer.html') %>
+      </div>
+    </div>
+
+    <script src="/js/tabler.min.js" defer></script>
+    <script type="module" src="/js/terminal.js"></script>
+  </body>
+</html>

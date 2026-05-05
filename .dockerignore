@@ -1,0 +1,15 @@
+**/db.sqlite
+**/node_modules
+**/screenshots
+.env
+.terminal-ssh/
+.superpowers/
+.worktrees/
+.playwright-mcp/
+npm-debug.log*
+.gitignore
+.github
+.git
+Dockerfile
+docker-compose.yaml
+compose.yaml

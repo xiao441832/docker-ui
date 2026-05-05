@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+    <title>运维管理平台 - 注册</title>
+    <!-- CSS files -->
+    <link href="/css/tabler.min.css" rel="stylesheet"/>
+    <link href="/css/demo.min.css" rel="stylesheet"/>
+    <link href="/css/ops-theme.css" rel="stylesheet"/>
+    <style>
+      @import url('/fonts/inter.css');
+      :root {
+        --tblr-font-sans-serif: 'Inter Var', -apple-system, BlinkMacSystemFont, San Francisco, Segoe UI, Roboto, Helvetica Neue, sans-serif;
+      }
+      body {
+        font-feature-settings: "cv03", "cv04", "cv11";
+      }
+    </style>
+  </head>
+  <body class="d-flex flex-column ops-auth-shell">
+    <script src="/js/demo-theme.js"></script>
+    <div class="page page-center">
+
+      
+      <form class="container container-tight py-4" action="/register" method="POST" novalidate>
+
+        
+        <div class="text-center mb-4">
+          <div class="d-inline-flex align-items-center gap-2">
+            <span class="ops-brand-mark">运</span>
+            <span class="ops-brand-title">运维管理平台</span>
+          </div>
+        </div>
+
+        <div class="card ops-auth-card">
+          
+          <div class="card-body text-center py-4">
+            <h1 class="mt-1">欢迎使用运维管理平台</h1>
+            <p class="text-muted">账号信息会保存在本地 SQLite 数据库中。</p>
+
+            <% if(error) { %>
+              <div class="alert alert-danger" role="alert">
+                  <%= error %>
+              </div>
+            <% } %>
+
+          </div>
+          <div class="card-body">
+            
+
+            <div class="row row-cards">
+              <div class="col-sm-6 col-md-6">
+                <div class="mb-2">
+                  <label class="form-label">姓名</label>
+                  <input type="text" class="form-control" id="name" name="name">
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-6">
+                <div class="mb-2">
+                  <label class="form-label">用户名</label>
+                  <input type="text" class="form-control" id="username" name="username">
+                </div>
+              </div>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">邮箱地址</label>
+              <input type="email" class="form-control" id="email" name="email">
+            </div>
+            <div class="mb-2">
+              <label class="form-label">密码</label>
+              <div class="input-group input-group-flat">
+                <input type="password" class="form-control" id="password" name="password"  autocomplete="off">
+              </div>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">确认密码</label>
+              <div class="input-group input-group-flat">
+                <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"  autocomplete="off">
+              </div>
+            </div>
+
+            <div class="mb-2">
+              <label class="form-label" title="请输入部署配置中的 SECRET 值">SECRET</label>
+              <input type="text" class="form-control" id="secret" name="secret">
+            </div>
+
+          </div>
+        </div>
+        
+        
+        <div class="row align-items-center mt-2">
+          
+          <div class="col">
+            <a href="/login">登录</a>
+          </div>
+
+          <div class="col">
+            <div class="btn-list justify-content-end">
+
+              <div class="d-none d-md-flex">
+                
+                <a href="?theme=dark" class="nav-link px-0 hide-theme-dark" title="启用深色模式" data-bs-toggle="tooltip" data-bs-placement="bottom">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" /></svg>
+                </a>
+                <a href="?theme=light" class="nav-link px-0 hide-theme-light" title="启用浅色模式" data-bs-toggle="tooltip" data-bs-placement="bottom">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></svg>
+                </a>
+              </div>
+
+              <button type="submit" class="btn btn-primary">注册</button>
+              
+            </div>
+          </div>
+        </div>
+
+
+      </form>
+    </div>
+    <!-- Libs JS -->
+    <!-- Tabler Core -->
+    <script src="/js/tabler.min.js" defer></script>
+    <script src="/js/demo.min.js" defer></script>
+  </body>
+</html>

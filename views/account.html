@@ -1,0 +1,130 @@
+	<!doctype html>
+	<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+		<meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+		<title>运维管理平台 - 账户设置</title>
+		<!-- CSS files -->
+		<link href="/css/tabler.min.css" rel="stylesheet"/>
+		<link href="/css/demo.min.css" rel="stylesheet"/>
+		<link href="/css/ops-theme.css" rel="stylesheet"/>
+		<style>
+			@import url('/fonts/inter.css');
+			:root {
+			  --tblr-font-sans-serif: 'Inter Var', -apple-system, BlinkMacSystemFont, San Francisco, Segoe UI, Roboto, Helvetica Neue, sans-serif;
+			}
+			body {
+			  font-feature-settings: "cv03", "cv04", "cv11";
+			}
+		  </style>
+	</head>
+	<body >
+		<div class="page">
+			<!-- Navbar -->
+			<%- include('partials/navbar.html') %>
+			<div class="page-wrapper">
+				<!-- Page header -->
+				<div class="page-header d-print-none">
+					<div class="container-xl">
+						<div class="row g-2 align-items-center">
+						<div class="col">
+							<h2 class="page-title">
+							账户设置
+							</h2>
+						</div>
+						</div>
+					</div>
+				</div>
+				<!-- Page body -->
+				<div class="page-body">
+					<div class="container-xl">
+						<div class="card">
+							<div class="row g-0">
+								
+								<%- include('partials/sidebar.html') %>
+								
+								<div class="col d-flex flex-column">
+								<div class="card-body">
+									<h2 class="mb-4">我的账户</h2>
+									<h3 class="card-title">资料信息</h3>
+									<div class="row align-items-center">
+										<div class="col-auto"><span class="avatar avatar-xl"><%- avatar %></span>
+										</div>
+										<div class="col-auto"><a href="#" class="btn">
+											更换头像
+											</a>
+										</div>
+										<div class="col-auto"><a href="#" class="btn btn-ghost-danger">
+											删除头像
+											</a>
+										</div>
+									</div>
+									<h3 class="card-title mt-4">基础资料</h3>
+									<div class="row g-3">
+										<div class="col-md">
+											<div class="form-label">姓名</div>
+											<input type="text" class="form-control" value="<%= name %>" readonly="<%= name %>">
+										</div>
+										<div class="col-md">
+											<div class="form-label">名</div>
+											<input type="text" class="form-control" value="<%= first_name %>" readonly="<%= first_name %>">
+										</div>
+										<div class="col-md">
+											<div class="form-label">姓</div>
+											<input type="text" class="form-control" value="<%= last_name %>" readonly="<%= last_name %>">
+										</div>
+									</div>
+									<h3 class="card-title mt-4">邮箱</h3>
+									<p class="card-subtitle">此邮箱用于账户联系信息。</p>
+									<div>
+										<div class="row g-2">
+											<div class="col-auto">
+												<input type="text" class="form-control w-auto" value="<%= email %>" readonly="<%= email %>">
+											</div>
+											<div class="col-auto">
+												<a href="#" class="btn">修改</a>
+											</div>
+										</div>
+									</div>
+									<h3 class="card-title mt-4">密码</h3>
+									<p class="card-subtitle">可在这里设置新的账户密码。</p>
+									<div>
+										<a href="#" class="btn">
+											设置新密码
+										</a>
+									</div>
+									<h3 class="card-title mt-4">资料可见性</h3>
+									<p class="card-subtitle">控制此账户资料是否对其他用户可见。</p>
+									<div>
+										<label class="form-check form-switch form-switch-lg">
+											<input class="form-check-input" type="checkbox" >
+											<span class="form-check-label form-check-label-on">当前可见</span>
+											<span class="form-check-label form-check-label-off">当前不可见</span>
+										</label>
+									</div>
+								</div>
+								<div class="card-footer bg-transparent mt-auto">
+									<div class="btn-list justify-content-end">
+									<a href="#" class="btn">
+										取消
+									</a>
+									<a href="#" class="btn btn-primary">
+										保存
+									</a>
+									</div>
+								</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<%- include('partials/footer.html') %>
+			</div>
+		</div>
+		<!-- Libs JS -->
+		<!-- Tabler Core -->
+		<script src="/js/tabler.min.js" defer></script>
+		<script src="/js/demo.min.js" defer></script>
+	</body>
+</html>

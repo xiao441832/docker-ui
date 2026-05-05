@@ -1,0 +1,26 @@
+version: '3.8'
+services:
+  typecho:
+    image: joyqi/typecho:nightly-php8.2-apache
+    container_name: typecho
+    restart: unless-stopped
+    ports:
+      - "8089:80"
+    environment:
+      TZ: Asia/Shanghai
+    volumes:
+      - /home/docker/typecho/html:/app/usr
+    depends_on:
+      - typecho-db
+  typecho-db:
+    image: mysql:8.4
+    container_name: typecho-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: typecho
+      MYSQL_USER: typecho
+      MYSQL_PASSWORD: ChangeMe123!
+      MYSQL_ROOT_PASSWORD: ChangeMeRoot123!
+      TZ: Asia/Shanghai
+    volumes:
+      - /home/docker/typecho/db:/var/lib/mysql

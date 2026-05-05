@@ -1,0 +1,9 @@
+**/db.sqlite
+**/node_modules
+**/appdata
+.env
+.terminal-ssh/
+.superpowers/
+.worktrees/
+.github
+.git

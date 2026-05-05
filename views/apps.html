@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+    <title>运维管理平台 - 应用目录</title>
+    <!-- CSS files -->
+    <link href="/css/tabler.min.css" rel="stylesheet"/>
+    <link href="/css/demo.min.css" rel="stylesheet"/>
+    <link href="/css/ops-theme.css" rel="stylesheet"/>
+    <script src="/js/htmx.min.js"></script>
+    <style>
+			@import url('/fonts/inter.css');
+			:root {
+			  --tblr-font-sans-serif: 'Inter Var', -apple-system, BlinkMacSystemFont, San Francisco, Segoe UI, Roboto, Helvetica Neue, sans-serif;
+			}
+			body {
+			  font-feature-settings: "cv03", "cv04", "cv11";
+			}
+		  </style>
+  </head>
+  <body >
+    <div class="page">
+      <!-- Navbar -->
+
+      <%- include('partials/navbar.html') %>
+
+      <div class="page-wrapper">
+        <!-- Page header -->
+        <div class="mt-3">
+          <div class="container-xl">
+            <div class="row row-cards">
+
+              <div class="col-md-6 col-lg-3">
+                <div class="card ops-toolbar-card">
+                  <div class="card-body text-center">
+                    <div class="d-flex align-items-center">
+                      <div class="me-auto btn"><%= list_start %> - <%= list_end %> / 共 <%= app_count %> 个应用</div>
+                        <%- remove_button %>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6 col-lg-3">
+                <div class="card ops-toolbar-card">
+                  <div class="card-body text-center">
+                    <div class="d-flex align-items-center">
+                      <div class="btn me-2">
+                        分类
+                      </div>
+                      <div class="dropdown">
+                        <button class="btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">全部应用</button>
+                        <form action="/apps" method="POST">
+                          <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/apps">全部应用</a></li>
+                            <li><button type="submit" class="dropdown-item" name="search" value="SitePanel">建站 / 面板</button></li>
+                            <li><button type="submit" class="dropdown-item" name="search" value="FileCloud">文件 / 网盘</button></li>
+                            <li><button type="submit" class="dropdown-item" name="search" value="DownloadAutomation">下载 / 自动化</button></li>
+                            <li><button type="submit" class="dropdown-item" name="search" value="Database">数据库</button></li>
+                            <li><button type="submit" class="dropdown-item" name="search" value="OpsMonitoring">运维 / 监控</button></li>
+                            <li><button type="submit" class="dropdown-item" name="search" value="MediaHome">影音 / 家庭服务器</button></li>
+                          </ul>
+                        </form>
+
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6 col-lg-3">
+                <div class="card ops-toolbar-card">
+                  <div class="card-body text-center">
+                    <div class="d-flex align-items-center">
+                      <div class="dropdown me-2">
+                        <button class="btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">模板来源</button>
+                        <ul class="dropdown-menu">
+                          <li><a class="dropdown-item" href="/apps">默认模板</a></li>
+                          <li><a class="dropdown-item" href="/apps/1/compose">编排文件</a></li>
+                          <%- json_templates %>
+                        </ul>
+                      </div>
+                      <button class="btn" name="Import" id="Import" data-hx-get="/import_modal" data-hx-target="#modals-here" hx-swap="innerHTML" data-hx-trigger="click" data-bs-toggle="modal" data-bs-target="#modals-here">导入</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+      
+              <div class="col-md-6 col-lg-3">
+                <div class="card ops-toolbar-card">
+                  <div class="card-body text-center">
+                    <div class="text-secondary d-flex align-items-center">
+                      <form action="/apps" id="search" name="search" method="POST" class="d-flex">
+                        <input type="search" class="form-control me-2" name="search" placeholder="搜索应用...">
+                        <input type="submit" form="search" class="btn" value="搜索">
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+            </div>
+          </div>
+        </div>
+        <!-- Page body -->
+        <div class="mt-3">
+          <div class="container-xl">
+            <div class="row row-cards">
+
+              <%- apps_list %>
+
+            <!-- HTMX Target-->
+            <div id="modals-here" class="modal modal-blur fade" style="display: none" aria-hidden="false" tabindex="-1">
+              <div class="modal-dialog modal-sm modal-dialog-centered modal-dialog-scrollables">
+                <div class="modal-content">
+                  <div class="modal-header">
+                      <h5 class="modal-title">加载中</h5>
+                  </div>
+                  <div class="modal-body text-center">
+                    <div class="spinner-border"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+              
+            </div>
+            <div class="d-flex mt-4">
+              <ul class="pagination ms-auto">
+                <li class="page-item">
+                  <a class="page-link" href="<%- prev %>" tabindex="-1" aria-disabled="true">
+                    <!-- Download SVG icon from http://tabler-icons.io/i/chevron-left -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 6l-6 6l6 6" /></svg>
+                    上一页
+                  </a>
+                </li>
+
+                <%- pages %>
+                
+                <li class="page-item">
+                  <a class="page-link" href="<%- next %>">
+                    下一页 <!-- Download SVG icon from http://tabler-icons.io/i/chevron-right -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        <%- include('partials/footer.html') %>
+
+      </div>
+    </div>
+
+    <script src="/js/tabler.min.js" defer></script>
+    <script src="/js/demo.min.js" defer></script>
+    
+  </body>
+</html>
