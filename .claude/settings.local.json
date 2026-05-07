@@ -3,7 +3,17 @@
     "allow": [
       "Bash(git config *)",
       "Bash(git checkout *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git branch *)",
+      "Bash(git push *)",
+      "Bash(ssh -T git@github.com -i /c/Users/xiao/.ssh/id_ed25519 -o StrictHostKeyChecking=no)",
+      "Bash(git remote *)",
+      "Bash(git fetch *)",
+      "Bash(gh repo *)",
+      "Bash(gh auth *)",
+      "Bash(export HTTP_PROXY=http://127.0.0.1:7890)",
+      "Bash(export HTTPS_PROXY=http://127.0.0.1:7890)"
     ]
   }
 }
