@@ -1,4 +1,4 @@
-FROM docker.m.daocloud.io/library/node:22-alpine
+FROM docker.m.daocloud.io/library/node:26-alpine
 
 ENV NODE_ENV=production \
     TZ=Asia/Shanghai \
