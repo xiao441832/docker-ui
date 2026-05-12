@@ -27,7 +27,7 @@ jobs:
       # Generate image tags based on semver
       - name: Docker metadata
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: |
             ghcr.io/xiao1382/docker-ui
